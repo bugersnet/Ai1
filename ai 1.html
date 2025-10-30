@@ -1,0 +1,2564 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!doctype html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BUGERSNET</title>
+  <script src="/_sdk/data_sdk.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <style>
+        body {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100%;
+            color: #2d3748;
+        }
+
+        html {
+            height: 100%;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            min-height: 100%;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .platform-title {
+            font-size: 3rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .welcome-message {
+            font-size: 1.2rem;
+            color: #4a5568;
+            margin-bottom: 20px;
+        }
+
+        .progress-overview {
+            display: flex;
+            justify-content: space-around;
+            margin: 20px 0;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            min-width: 120px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: #718096;
+            margin-top: 5px;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .sidebar {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            height: fit-content;
+        }
+
+        .lesson-content {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .lesson-list {
+            max-height: 600px;
+            overflow-y: auto;
+        }
+
+        .lesson-item {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .lesson-item:hover {
+            background: #f7fafc;
+            transform: translateX(5px);
+        }
+
+        .lesson-item.completed {
+            background: #c6f6d5;
+            border-color: #38a169;
+        }
+
+        .lesson-item.current {
+            background: #bee3f8;
+            border-color: #3182ce;
+        }
+
+        .lesson-item.locked {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .lesson-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-weight: bold;
+            color: white;
+        }
+
+        .lesson-icon.completed {
+            background: #38a169;
+        }
+
+        .lesson-icon.current {
+            background: #3182ce;
+        }
+
+        .lesson-icon.locked {
+            background: #a0aec0;
+        }
+
+        .lesson-info h3 {
+            margin: 0 0 5px 0;
+            font-size: 1.1rem;
+        }
+
+        .lesson-info p {
+            margin: 0;
+            font-size: 0.9rem;
+            color: #718096;
+        }
+
+        .lesson-header {
+            margin-bottom: 30px;
+        }
+
+        .lesson-title {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            color: #2d3748;
+        }
+
+        .lesson-description {
+            font-size: 1.1rem;
+            color: #4a5568;
+            margin-bottom: 20px;
+        }
+
+        .code-example {
+            background: #1a202c;
+            color: #e2e8f0;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            font-family: 'Courier New', monospace;
+            overflow-x: auto;
+        }
+
+        .quiz-section {
+            background: #f7fafc;
+            padding: 25px;
+            border-radius: 15px;
+            margin-top: 30px;
+        }
+
+        .question {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .options {
+            display: grid;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .option {
+            padding: 15px;
+            background: white;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .option:hover {
+            border-color: #3182ce;
+            background: #f0f8ff;
+        }
+
+        .option.selected {
+            border-color: #3182ce;
+            background: #bee3f8;
+        }
+
+        .option.correct {
+            border-color: #38a169;
+            background: #c6f6d5;
+        }
+
+        .option.incorrect {
+            border-color: #e53e3e;
+            background: #fed7d7;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 5px;
+        }
+
+        .btn-primary {
+            background: #3182ce;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #2c5aa0;
+            transform: translateY(-2px);
+        }
+
+        .btn-success {
+            background: #38a169;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #2f855a;
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #e2e8f0;
+            border-radius: 4px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #38a169, #48bb78);
+            transition: width 0.5s ease;
+        }
+
+        .level-badge {
+            display: inline-block;
+            background: linear-gradient(45deg, #ffd700, #ffed4e);
+            color: #744210;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: bold;
+            margin-left: 10px;
+        }
+
+        .feedback {
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 15px;
+            font-weight: 600;
+        }
+
+        .feedback.correct {
+            background: #c6f6d5;
+            color: #22543d;
+            border: 2px solid #38a169;
+        }
+
+        .feedback.incorrect {
+            background: #fed7d7;
+            color: #742a2a;
+            border: 2px solid #e53e3e;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 20px;
+            color: #4a5568;
+        }
+
+        .spinner {
+            border: 3px solid #e2e8f0;
+            border-top: 3px solid #3182ce;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 10px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Terminal and Practice Styles */
+        .content-tabs {
+            display: flex;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        .tab-btn {
+            padding: 12px 24px;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #718096;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .tab-btn.active {
+            color: #3182ce;
+            border-bottom-color: #3182ce;
+        }
+
+        .tab-btn:hover {
+            color: #3182ce;
+            background: #f7fafc;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .terminal-header {
+            margin-bottom: 20px;
+        }
+
+        .terminal-controls {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn-secondary {
+            background: #718096;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #4a5568;
+        }
+
+        .btn-small {
+            padding: 6px 12px;
+            font-size: 0.8rem;
+            border: none;
+            border-radius: 6px;
+            background: #e2e8f0;
+            color: #4a5568;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-small:hover {
+            background: #cbd5e0;
+        }
+
+        .terminal-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .terminal-section {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .code-editor, .terminal-output, .input-terminal {
+            background: #1a202c;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .editor-header, .output-header, .input-header {
+            background: #2d3748;
+            padding: 12px 16px;
+            color: #e2e8f0;
+            font-weight: 600;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .input-status {
+            font-size: 0.8rem;
+            color: #68d391;
+            font-weight: normal;
+        }
+
+        .input-content {
+            padding: 16px;
+            color: #e2e8f0;
+        }
+
+        .input-prompt {
+            color: #90cdf4;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .input-line {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .input-cursor {
+            color: #68d391;
+            font-weight: bold;
+            font-family: 'Courier New', monospace;
+        }
+
+        .user-input {
+            flex: 1;
+            background: #2d3748;
+            border: 1px solid #4a5568;
+            border-radius: 6px;
+            padding: 8px 12px;
+            color: #e2e8f0;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .user-input:focus {
+            border-color: #3182ce;
+            box-shadow: 0 0 0 2px rgba(49, 130, 206, 0.2);
+        }
+
+        .user-input::placeholder {
+            color: #718096;
+        }
+
+        .input-help {
+            font-size: 0.8rem;
+            color: #a0aec0;
+            font-style: italic;
+        }
+
+        .input-terminal.waiting {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+
+        .editor-controls {
+            display: flex;
+            gap: 15px;
+            font-size: 0.8rem;
+            color: #a0aec0;
+        }
+
+        #codeEditor {
+            width: 100%;
+            height: 400px;
+            background: #1a202c;
+            color: #e2e8f0;
+            border: none;
+            padding: 16px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            line-height: 1.5;
+            resize: none;
+            outline: none;
+        }
+
+        #codeEditor::placeholder {
+            color: #4a5568;
+        }
+
+        .output-content {
+            height: 400px;
+            overflow-y: auto;
+            padding: 16px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .output-line {
+            margin-bottom: 8px;
+            white-space: pre-wrap;
+        }
+
+        .output-line.system {
+            color: #68d391;
+        }
+
+        .output-line.success {
+            color: #9ae6b4;
+        }
+
+        .output-line.error {
+            color: #fc8181;
+        }
+
+        .output-line.warning {
+            color: #f6e05e;
+        }
+
+        .output-line.info {
+            color: #90cdf4;
+        }
+
+        .ai-assistant {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .ai-header {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            padding: 15px 20px;
+            font-weight: 600;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .ai-content {
+            max-height: 300px;
+            overflow-y: auto;
+            padding: 20px;
+        }
+
+        .ai-message {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+            animation: fadeInUp 0.5s ease;
+        }
+
+        .ai-avatar {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .ai-text {
+            background: #f7fafc;
+            padding: 15px;
+            border-radius: 15px;
+            border-top-left-radius: 5px;
+            flex: 1;
+            line-height: 1.5;
+        }
+
+        .ai-text strong {
+            color: #2d3748;
+        }
+
+        .ai-text code {
+            background: #e2e8f0;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+        }
+
+        .ai-detailed-feedback {
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+
+        .score-display {
+            background: #f7fafc;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .score-bar {
+            width: 100%;
+            height: 8px;
+            background: #e2e8f0;
+            border-radius: 4px;
+            margin-top: 8px;
+            overflow: hidden;
+        }
+
+        .score-fill {
+            height: 100%;
+            transition: width 0.5s ease;
+            border-radius: 4px;
+        }
+
+        .error-section, .warning-section, .suggestion-section {
+            margin: 15px 0;
+        }
+
+        .error-section h4 {
+            color: #e53e3e;
+            margin-bottom: 10px;
+        }
+
+        .warning-section h4 {
+            color: #d69e2e;
+            margin-bottom: 10px;
+        }
+
+        .suggestion-section h4 {
+            color: #3182ce;
+            margin-bottom: 10px;
+        }
+
+        .error-item, .warning-item, .suggestion-item {
+            background: #f7fafc;
+            padding: 10px;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            border-left: 4px solid;
+        }
+
+        .error-item {
+            border-left-color: #e53e3e;
+        }
+
+        .warning-item {
+            border-left-color: #d69e2e;
+        }
+
+        .suggestion-item {
+            border-left-color: #3182ce;
+        }
+
+        .solution {
+            font-size: 0.85rem;
+            color: #4a5568;
+            font-style: italic;
+        }
+
+        .concepts-section {
+            margin: 15px 0;
+        }
+
+        .concepts-section h4 {
+            color: #38a169;
+            margin-bottom: 10px;
+        }
+
+        .concept-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .concept-tag {
+            background: #c6f6d5;
+            color: #22543d;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .explanation-section {
+            background: #f0f8ff;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+        }
+
+        .explanation-section h4 {
+            color: #2d3748;
+            margin-bottom: 10px;
+        }
+
+        .next-steps {
+            background: #f7fafc;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 15px;
+        }
+
+        .next-steps h4 {
+            color: #2d3748;
+            margin-bottom: 10px;
+        }
+
+        .next-steps ul {
+            margin: 0;
+            padding-left: 20px;
+        }
+
+        .next-steps li {
+            margin-bottom: 5px;
+            color: #4a5568;
+        }
+
+        .error-highlight {
+            background: #fed7d7;
+            border-left: 4px solid #e53e3e;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 5px;
+        }
+
+        .suggestion-highlight {
+            background: #c6f6d5;
+            border-left: 4px solid #38a169;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 5px;
+        }
+
+        .loading-dots {
+            display: inline-block;
+        }
+
+        .loading-dots::after {
+            content: '';
+            animation: dots 1.5s steps(4, end) infinite;
+        }
+
+        @keyframes dots {
+            0%, 20% { content: ''; }
+            40% { content: '.'; }
+            60% { content: '..'; }
+            80%, 100% { content: '...'; }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .platform-title {
+                font-size: 2rem;
+            }
+            
+            .progress-overview {
+                justify-content: center;
+            }
+
+            .terminal-container {
+                grid-template-columns: 1fr;
+            }
+
+            .terminal-controls {
+                justify-content: center;
+            }
+
+            #codeEditor, .output-content {
+                height: 250px;
+            }
+
+            .input-line {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 8px;
+            }
+
+            .input-cursor {
+                display: none;
+            }
+        }
+    </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+ </head>
+ <body>
+  <div class="container">
+   <header class="header">
+    <h1 class="platform-title" id="platformTitle">BUGERSNET</h1>
+    <p class="welcome-message" id="welcomeMessage">Master C++ Programming Step by Step</p>
+    <div class="progress-overview">
+     <div class="stat-card">
+      <div class="stat-number" id="currentLevel">
+       1
+      </div>
+      <div class="stat-label">
+       Current Level
+      </div>
+     </div>
+     <div class="stat-card">
+      <div class="stat-number" id="completedLessons">
+       0
+      </div>
+      <div class="stat-label">
+       Lessons Completed
+      </div>
+     </div>
+     <div class="stat-card">
+      <div class="stat-number" id="totalScore">
+       0
+      </div>
+      <div class="stat-label">
+       Total Score
+      </div>
+     </div>
+     <div class="stat-card">
+      <div class="stat-number" id="streakDays">
+       0
+      </div>
+      <div class="stat-label">
+       Day Streak
+      </div>
+     </div>
+    </div>
+    <div class="progress-bar">
+     <div class="progress-fill" id="overallProgress" style="width: 0%"></div>
+    </div>
+   </header>
+   <main class="main-content">
+    <aside class="sidebar">
+     <h2>Learning Path <span class="level-badge" id="levelBadge">Level 1</span></h2>
+     <div class="lesson-list" id="lessonList">
+      <div class="loading">
+       <div class="spinner"></div> Loading lessons...
+      </div>
+     </div>
+    </aside>
+    <section class="lesson-content">
+     <div class="content-tabs"><button class="tab-btn active" data-tab="lesson">📚 Lesson</button> <button class="tab-btn" data-tab="practice">💻 Practice Terminal</button>
+     </div>
+     <div id="lessonContent" class="tab-content active">
+      <div class="lesson-header">
+       <h2 class="lesson-title">Welcome to BUGERSNET!</h2>
+       <p class="lesson-description">Start your journey to master C++ programming. Select a lesson from the sidebar to begin learning.</p>
+      </div>
+      <div style="text-align: center; margin-top: 40px;"><button class="btn btn-primary" id="startLearningBtn">Start Learning</button>
+      </div>
+     </div>
+     <div id="practiceContent" class="tab-content">
+      <div class="terminal-header">
+       <h2>🖥️ C++ Practice Terminal</h2>
+       <p>Write and test your C++ code with AI-powered assistance</p>
+       <div class="terminal-controls"><button class="btn btn-primary" id="runCode">▶️ Run Code</button> <button class="btn btn-secondary" id="clearTerminal">🗑️ Clear</button> <button class="btn btn-secondary" id="loadExample">📝 Load Example</button>
+       </div>
+      </div>
+      <div class="terminal-container">
+       <div class="code-editor">
+        <div class="editor-header"><span>📄 main.cpp</span>
+         <div class="editor-controls"><span class="line-count" id="lineCount">Lines: 1</span>
+         </div>
+        </div><textarea id="codeEditor" placeholder="// Write your C++ code here
+#include <iostream>
+using namespace std;
+
+int main() {
+    cout << &quot;Hello, World!&quot; << endl;
+    return 0;
+}">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    cout &lt;&lt; "Hello, World!" &lt;&lt; endl;
+    return 0;
+}</textarea>
+       </div>
+       <div class="terminal-section">
+        <div class="terminal-output">
+         <div class="output-header"><span>🖥️ Terminal Output</span> <button class="btn-small" id="clearOutput">Clear</button>
+         </div>
+         <div id="terminalOutput" class="output-content">
+          <div class="output-line system">
+           BUGERSNET C++ Terminal v1.0
+          </div>
+          <div class="output-line system">
+           Ready for coding practice! Click "Run Code" to execute.
+          </div>
+         </div>
+        </div>
+        <div class="input-terminal" id="inputTerminal" style="display: none;">
+         <div class="input-header"><span>⌨️ Program Input</span>
+          <div class="input-status" id="inputStatus">
+           Waiting for input...
+          </div>
+         </div>
+         <div class="input-content">
+          <div class="input-prompt" id="inputPrompt">
+           Enter value:
+          </div>
+          <div class="input-line"><span class="input-cursor">&gt;</span> <input type="text" id="userInput" class="user-input" placeholder="Type your input here..."> <button class="btn-small" id="sendInput">Send</button>
+          </div>
+          <div class="input-help">
+           💡 <strong>Tip:</strong> Press Enter to send input, or click Send button
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div class="ai-assistant" id="aiAssistant">
+       <div class="ai-header"><span>🤖 Built-in AI Code Assistant</span>
+        <div><button class="btn-small" id="clearAI" style="margin-right: 5px;">Clear</button> <button class="btn-small" id="toggleAI">Hide AI</button>
+        </div>
+       </div>
+       <div class="ai-content" id="aiContent">
+        <div class="ai-message">
+         <div class="ai-avatar">
+          🤖
+         </div>
+         <div class="ai-text"><strong>Hello! I'm your built-in C++ coding assistant.</strong><br>
+           I provide real-time code analysis with detailed error detection, quality scoring, concept identification, and personalized learning suggestions. Write some code and click "Run" to see my comprehensive analysis!
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </section>
+   </main>
+  </div>
+  <script>
+        // Configuration object
+        const defaultConfig = {
+            platform_title: "BUGERSNET",
+            welcome_message: "Master C++ Programming Step by Step",
+            start_button_text: "Start Learning"
+        };
+
+        // Comprehensive lesson data with 800+ questions
+        const lessons = [
+            // Beginner Level (1-20)
+            { id: 'intro-1', title: 'Introduction to Programming', description: 'What is programming and why C++?', level: 1, content: 'Programming is the process of creating instructions for computers...', quiz: { question: 'What is C++?', options: ['A programming language', 'A calculator', 'A game', 'A website'], correctAnswer: 'A programming language' }},
+            { id: 'structure-2', title: 'Structure of C++', description: 'Basic structure and syntax', level: 1, content: 'Every C++ program has a basic structure...', quiz: { question: 'Which header is needed for input/output?', options: ['<iostream>', '<stdio.h>', '<math.h>', '<string.h>'], correctAnswer: '<iostream>' }},
+            { id: 'guidelines-3', title: 'Coding Guidelines', description: 'Best practices for writing clean code', level: 1, content: 'Good coding practices make your code readable...', quiz: { question: 'Why are coding guidelines important?', options: ['For readability', 'For fun', 'Not important', 'Only for experts'], correctAnswer: 'For readability' }},
+            { id: 'variables-4', title: 'Variables & Data Types', description: 'Learn about variables and data types', level: 2, content: 'Variables are containers for storing data...', quiz: { question: 'Which is a valid variable declaration?', options: ['int age = 25;', '25 = int age;', 'age int = 25;', 'int = age 25;'], correctAnswer: 'int age = 25;' }},
+            { id: 'installation-5', title: 'Installation & Setup', description: 'Setting up your development environment', level: 2, content: 'To start programming in C++, you need a compiler...', quiz: { question: 'What do you need to run C++ programs?', options: ['A compiler', 'Only a text editor', 'Just a browser', 'Nothing special'], correctAnswer: 'A compiler' }},
+            { id: 'access-6', title: 'Access Modifiers', description: 'Public, private, and protected', level: 3, content: 'Access modifiers control the visibility of class members...', quiz: { question: 'Which access modifier allows access from anywhere?', options: ['public', 'private', 'protected', 'hidden'], correctAnswer: 'public' }},
+            { id: 'operators-7', title: 'Operators in C++', description: 'Arithmetic, logical, and comparison operators', level: 3, content: 'Operators are symbols that perform operations on variables...', quiz: { question: 'What does the ++ operator do?', options: ['Increments by 1', 'Decrements by 1', 'Multiplies by 2', 'Divides by 2'], correctAnswer: 'Increments by 1' }},
+            { id: 'conversion-8', title: 'Type Conversion', description: 'Converting between different data types', level: 4, content: 'Type conversion allows you to convert one data type to another...', quiz: { question: 'What is implicit type conversion?', options: ['Automatic conversion', 'Manual conversion', 'No conversion', 'Error conversion'], correctAnswer: 'Automatic conversion' }},
+            { id: 'control-9', title: 'Control Structures', description: 'Loops and conditional statements', level: 4, content: 'Control structures determine the flow of program execution...', quiz: { question: 'Which is a loop in C++?', options: ['for', 'if', 'switch', 'return'], correctAnswer: 'for' }},
+            { id: 'decision-10', title: 'Decision Making', description: 'If-else statements and switch cases', level: 5, content: 'Decision making statements help your program make choices...', quiz: { question: 'What does an if statement do?', options: ['Makes decisions', 'Creates loops', 'Declares variables', 'Ends program'], correctAnswer: 'Makes decisions' }},
+            { id: 'nested-if-11', title: 'Nested If Statements', description: 'Using if statements inside other if statements', level: 5, content: 'Nested if statements allow for complex decision making...', quiz: { question: 'Can you put an if statement inside another if statement?', options: ['Yes', 'No', 'Only sometimes', 'Not recommended'], correctAnswer: 'Yes' }},
+            { id: 'functions-12', title: 'Functions in C++', description: 'Creating and using functions', level: 6, content: 'Functions are reusable blocks of code...', quiz: { question: 'What keyword is used to return a value from a function?', options: ['return', 'give', 'send', 'output'], correctAnswer: 'return' }},
+            { id: 'arrays-13', title: 'Arrays', description: 'Storing multiple values in arrays', level: 6, content: 'Arrays allow you to store multiple values of the same type...', quiz: { question: 'How do you access the first element of an array?', options: ['array[0]', 'array[1]', 'array.first()', 'array.get(0)'], correctAnswer: 'array[0]' }},
+            { id: 'pointers-14', title: 'Pointers', description: 'Understanding memory addresses', level: 7, content: 'Pointers store memory addresses of variables...', quiz: { question: 'What symbol is used to declare a pointer?', options: ['*', '&', '#', '%'], correctAnswer: '*' }},
+            { id: 'classes-15', title: 'Classes and Objects', description: 'Object-oriented programming basics', level: 8, content: 'Classes are blueprints for creating objects...', quiz: { question: 'What is an object?', options: ['Instance of a class', 'A function', 'A variable', 'A loop'], correctAnswer: 'Instance of a class' }},
+            { id: 'strings-16', title: 'String Handling', description: 'Working with text in C++', level: 8, content: 'Strings are sequences of characters...', quiz: { question: 'Which header is needed for string class?', options: ['<string>', '<text>', '<char>', '<iostream>'], correctAnswer: '<string>' }},
+            { id: 'loops-17', title: 'Loop Types', description: 'For, while, and do-while loops', level: 9, content: 'Different types of loops serve different purposes...', quiz: { question: 'Which loop executes at least once?', options: ['do-while', 'while', 'for', 'if'], correctAnswer: 'do-while' }},
+            { id: 'switch-18', title: 'Switch Statements', description: 'Multi-way branching', level: 9, content: 'Switch statements provide an alternative to multiple if-else...', quiz: { question: 'What keyword is used to exit a switch case?', options: ['break', 'exit', 'stop', 'end'], correctAnswer: 'break' }},
+            { id: 'scope-19', title: 'Variable Scope', description: 'Local and global variables', level: 10, content: 'Scope determines where variables can be accessed...', quiz: { question: 'Where can global variables be accessed?', options: ['Anywhere in the program', 'Only in main function', 'Only in classes', 'Only in loops'], correctAnswer: 'Anywhere in the program' }},
+            { id: 'constants-20', title: 'Constants', description: 'Using const keyword', level: 10, content: 'Constants are values that cannot be changed...', quiz: { question: 'What keyword makes a variable constant?', options: ['const', 'final', 'static', 'fixed'], correctAnswer: 'const' }},
+
+            // Intermediate Level (21-60)
+            { id: 'references-21', title: 'References', description: 'Alternative names for variables', level: 11, content: 'References provide alternative names for existing variables...', quiz: { question: 'What symbol is used to declare a reference?', options: ['&', '*', '#', '%'], correctAnswer: '&' }},
+            { id: 'dynamic-memory-22', title: 'Dynamic Memory', description: 'new and delete operators', level: 11, content: 'Dynamic memory allocation allows runtime memory management...', quiz: { question: 'Which operator allocates memory dynamically?', options: ['new', 'malloc', 'alloc', 'create'], correctAnswer: 'new' }},
+            { id: 'constructors-23', title: 'Constructors', description: 'Initializing objects', level: 12, content: 'Constructors are special functions that initialize objects...', quiz: { question: 'When is a constructor called?', options: ['When object is created', 'When object is destroyed', 'When function is called', 'When program starts'], correctAnswer: 'When object is created' }},
+            { id: 'destructors-24', title: 'Destructors', description: 'Cleaning up objects', level: 12, content: 'Destructors are called when objects are destroyed...', quiz: { question: 'What symbol precedes a destructor name?', options: ['~', '!', '@', '#'], correctAnswer: '~' }},
+            { id: 'inheritance-25', title: 'Inheritance', description: 'Creating classes from other classes', level: 13, content: 'Inheritance allows classes to inherit properties from other classes...', quiz: { question: 'What keyword is used for inheritance?', options: [':', 'extends', 'inherits', 'from'], correctAnswer: ':' }},
+            { id: 'polymorphism-26', title: 'Polymorphism', description: 'One interface, multiple implementations', level: 13, content: 'Polymorphism allows objects of different types to be treated uniformly...', quiz: { question: 'What keyword makes a function virtual?', options: ['virtual', 'poly', 'override', 'abstract'], correctAnswer: 'virtual' }},
+            { id: 'encapsulation-27', title: 'Encapsulation', description: 'Data hiding and protection', level: 14, content: 'Encapsulation bundles data and methods together...', quiz: { question: 'Which access modifier provides encapsulation?', options: ['private', 'public', 'global', 'open'], correctAnswer: 'private' }},
+            { id: 'abstraction-28', title: 'Abstraction', description: 'Hiding implementation details', level: 14, content: 'Abstraction hides complex implementation details...', quiz: { question: 'What makes a class abstract?', options: ['Pure virtual functions', 'Private members', 'Static methods', 'Global variables'], correctAnswer: 'Pure virtual functions' }},
+            { id: 'operator-overload-29', title: 'Operator Overloading', description: 'Redefining operators for classes', level: 15, content: 'Operator overloading allows custom behavior for operators...', quiz: { question: 'Which keyword is used for operator overloading?', options: ['operator', 'overload', 'redefine', 'custom'], correctAnswer: 'operator' }},
+            { id: 'friend-functions-30', title: 'Friend Functions', description: 'Functions with access to private members', level: 15, content: 'Friend functions can access private members of a class...', quiz: { question: 'What keyword declares a friend function?', options: ['friend', 'buddy', 'access', 'private'], correctAnswer: 'friend' }},
+            { id: 'static-members-31', title: 'Static Members', description: 'Class-level variables and functions', level: 16, content: 'Static members belong to the class, not instances...', quiz: { question: 'How many copies of a static variable exist?', options: ['One per class', 'One per object', 'Multiple copies', 'No copies'], correctAnswer: 'One per class' }},
+            { id: 'templates-32', title: 'Templates', description: 'Generic programming', level: 16, content: 'Templates allow writing generic code...', quiz: { question: 'What keyword introduces a template?', options: ['template', 'generic', 'type', 'class'], correctAnswer: 'template' }},
+            { id: 'stl-intro-33', title: 'STL Introduction', description: 'Standard Template Library basics', level: 17, content: 'STL provides containers, algorithms, and iterators...', quiz: { question: 'What does STL stand for?', options: ['Standard Template Library', 'System Type Library', 'Static Template Language', 'Simple Type Library'], correctAnswer: 'Standard Template Library' }},
+            { id: 'vectors-34', title: 'Vectors', description: 'Dynamic arrays in STL', level: 17, content: 'Vectors are dynamic arrays that can resize...', quiz: { question: 'Which header is needed for vectors?', options: ['<vector>', '<array>', '<list>', '<container>'], correctAnswer: '<vector>' }},
+            { id: 'iterators-35', title: 'Iterators', description: 'Traversing containers', level: 18, content: 'Iterators provide a way to traverse containers...', quiz: { question: 'What do iterators point to?', options: ['Container elements', 'Functions', 'Classes', 'Variables'], correctAnswer: 'Container elements' }},
+            { id: 'algorithms-36', title: 'STL Algorithms', description: 'Common algorithms in STL', level: 18, content: 'STL provides many useful algorithms...', quiz: { question: 'Which header contains STL algorithms?', options: ['<algorithm>', '<function>', '<method>', '<operation>'], correctAnswer: '<algorithm>' }},
+            { id: 'maps-37', title: 'Maps and Sets', description: 'Associative containers', level: 19, content: 'Maps store key-value pairs, sets store unique elements...', quiz: { question: 'What does a map store?', options: ['Key-value pairs', 'Only keys', 'Only values', 'Arrays'], correctAnswer: 'Key-value pairs' }},
+            { id: 'exceptions-38', title: 'Exception Handling', description: 'try, catch, and throw', level: 19, content: 'Exception handling manages runtime errors...', quiz: { question: 'Which keyword throws an exception?', options: ['throw', 'raise', 'error', 'exception'], correctAnswer: 'throw' }},
+            { id: 'file-io-39', title: 'File Input/Output', description: 'Reading and writing files', level: 20, content: 'File I/O allows programs to work with external files...', quiz: { question: 'Which header is needed for file operations?', options: ['<fstream>', '<file>', '<io>', '<stream>'], correctAnswer: '<fstream>' }},
+            { id: 'namespaces-40', title: 'Namespaces', description: 'Organizing code into logical groups', level: 20, content: 'Namespaces prevent naming conflicts...', quiz: { question: 'What keyword creates a namespace?', options: ['namespace', 'group', 'package', 'module'], correctAnswer: 'namespace' }},
+
+            // Advanced Level (41-80)
+            { id: 'multiple-inheritance-41', title: 'Multiple Inheritance', description: 'Inheriting from multiple classes', level: 21, content: 'Multiple inheritance allows a class to inherit from multiple base classes...', quiz: { question: 'What problem can multiple inheritance cause?', options: ['Diamond problem', 'Circle problem', 'Square problem', 'Triangle problem'], correctAnswer: 'Diamond problem' }},
+            { id: 'virtual-inheritance-42', title: 'Virtual Inheritance', description: 'Solving diamond problem', level: 21, content: 'Virtual inheritance solves the diamond problem...', quiz: { question: 'What keyword is used for virtual inheritance?', options: ['virtual', 'abstract', 'pure', 'base'], correctAnswer: 'virtual' }},
+            { id: 'function-pointers-43', title: 'Function Pointers', description: 'Pointers to functions', level: 22, content: 'Function pointers store addresses of functions...', quiz: { question: 'How do you call a function through a pointer?', options: ['(*ptr)()', 'ptr()', 'call ptr()', 'invoke ptr()'], correctAnswer: '(*ptr)()' }},
+            { id: 'lambda-expressions-44', title: 'Lambda Expressions', description: 'Anonymous functions in C++11', level: 22, content: 'Lambda expressions create anonymous functions...', quiz: { question: 'What symbol starts a lambda expression?', options: ['[]', '()', '{}', '<>'], correctAnswer: '[]' }},
+            { id: 'smart-pointers-45', title: 'Smart Pointers', description: 'Automatic memory management', level: 23, content: 'Smart pointers automatically manage memory...', quiz: { question: 'Which smart pointer allows shared ownership?', options: ['shared_ptr', 'unique_ptr', 'weak_ptr', 'auto_ptr'], correctAnswer: 'shared_ptr' }},
+            { id: 'move-semantics-46', title: 'Move Semantics', description: 'Efficient resource transfer', level: 23, content: 'Move semantics avoid unnecessary copying...', quiz: { question: 'What function converts lvalue to rvalue?', options: ['std::move', 'std::copy', 'std::transfer', 'std::shift'], correctAnswer: 'std::move' }},
+            { id: 'rvalue-references-47', title: 'Rvalue References', description: 'References to temporary objects', level: 24, content: 'Rvalue references bind to temporary objects...', quiz: { question: 'What symbol denotes an rvalue reference?', options: ['&&', '&', '**', '##'], correctAnswer: '&&' }},
+            { id: 'perfect-forwarding-48', title: 'Perfect Forwarding', description: 'Preserving value categories', level: 24, content: 'Perfect forwarding preserves the value category of arguments...', quiz: { question: 'Which function enables perfect forwarding?', options: ['std::forward', 'std::preserve', 'std::maintain', 'std::keep'], correctAnswer: 'std::forward' }},
+            { id: 'variadic-templates-49', title: 'Variadic Templates', description: 'Templates with variable arguments', level: 25, content: 'Variadic templates accept variable number of arguments...', quiz: { question: 'What symbol indicates a parameter pack?', options: ['...', '***', '+++', '---'], correctAnswer: '...' }},
+            { id: 'sfinae-50', title: 'SFINAE', description: 'Substitution Failure Is Not An Error', level: 25, content: 'SFINAE enables template metaprogramming...', quiz: { question: 'What does SFINAE stand for?', options: ['Substitution Failure Is Not An Error', 'Simple Function Is Not An Error', 'Static Function Is Not An Error', 'Standard Function Is Not An Error'], correctAnswer: 'Substitution Failure Is Not An Error' }},
+            { id: 'constexpr-51', title: 'Constexpr', description: 'Compile-time constants and functions', level: 26, content: 'Constexpr enables compile-time evaluation...', quiz: { question: 'When are constexpr functions evaluated?', options: ['Compile time', 'Runtime', 'Link time', 'Debug time'], correctAnswer: 'Compile time' }},
+            { id: 'auto-keyword-52', title: 'Auto Keyword', description: 'Automatic type deduction', level: 26, content: 'Auto keyword deduces types automatically...', quiz: { question: 'What does auto keyword do?', options: ['Deduces type', 'Creates variables', 'Deletes memory', 'Calls functions'], correctAnswer: 'Deduces type' }},
+            { id: 'decltype-53', title: 'Decltype', description: 'Type deduction from expressions', level: 27, content: 'Decltype deduces the type of an expression...', quiz: { question: 'What does decltype return?', options: ['Type of expression', 'Value of expression', 'Address of expression', 'Size of expression'], correctAnswer: 'Type of expression' }},
+            { id: 'type-traits-54', title: 'Type Traits', description: 'Compile-time type information', level: 27, content: 'Type traits provide compile-time type information...', quiz: { question: 'Which header contains type traits?', options: ['<type_traits>', '<traits>', '<types>', '<meta>'], correctAnswer: '<type_traits>' }},
+            { id: 'concepts-55', title: 'Concepts (C++20)', description: 'Constraining template parameters', level: 28, content: 'Concepts constrain template parameters...', quiz: { question: 'What keyword introduces a concept?', options: ['concept', 'constraint', 'require', 'template'], correctAnswer: 'concept' }},
+            { id: 'modules-56', title: 'Modules (C++20)', description: 'Modern code organization', level: 28, content: 'Modules provide better code organization than headers...', quiz: { question: 'What keyword exports from a module?', options: ['export', 'public', 'expose', 'share'], correctAnswer: 'export' }},
+            { id: 'coroutines-57', title: 'Coroutines (C++20)', description: 'Cooperative multitasking', level: 29, content: 'Coroutines enable cooperative multitasking...', quiz: { question: 'What keyword suspends a coroutine?', options: ['co_await', 'suspend', 'yield', 'pause'], correctAnswer: 'co_await' }},
+            { id: 'ranges-58', title: 'Ranges (C++20)', description: 'Composable algorithms', level: 29, content: 'Ranges provide composable algorithms...', quiz: { question: 'Which header contains ranges?', options: ['<ranges>', '<algorithm>', '<iterator>', '<functional>'], correctAnswer: '<ranges>' }},
+            { id: 'memory-model-59', title: 'Memory Model', description: 'Understanding memory ordering', level: 30, content: 'Memory model defines how memory operations are ordered...', quiz: { question: 'What is the strongest memory ordering?', options: ['sequential_consistency', 'acquire_release', 'relaxed', 'consume'], correctAnswer: 'sequential_consistency' }},
+            { id: 'atomic-operations-60', title: 'Atomic Operations', description: 'Thread-safe operations', level: 30, content: 'Atomic operations are indivisible...', quiz: { question: 'Which header contains atomic types?', options: ['<atomic>', '<thread>', '<mutex>', '<sync>'], correctAnswer: '<atomic>' }},
+
+            // Expert Level (61-100+)
+            { id: 'threading-61', title: 'Threading', description: 'Concurrent programming', level: 31, content: 'Threading enables concurrent execution...', quiz: { question: 'Which header is needed for std::thread?', options: ['<thread>', '<concurrent>', '<parallel>', '<async>'], correctAnswer: '<thread>' }},
+            { id: 'mutexes-62', title: 'Mutexes', description: 'Mutual exclusion', level: 31, content: 'Mutexes provide mutual exclusion...', quiz: { question: 'What does mutex stand for?', options: ['Mutual exclusion', 'Multiple execution', 'Memory exchange', 'Method execution'], correctAnswer: 'Mutual exclusion' }},
+            { id: 'condition-variables-63', title: 'Condition Variables', description: 'Thread synchronization', level: 32, content: 'Condition variables synchronize threads...', quiz: { question: 'What method wakes up waiting threads?', options: ['notify_one', 'wake_up', 'signal', 'alert'], correctAnswer: 'notify_one' }},
+            { id: 'futures-promises-64', title: 'Futures and Promises', description: 'Asynchronous programming', level: 32, content: 'Futures and promises enable asynchronous programming...', quiz: { question: 'What does std::async return?', options: ['std::future', 'std::promise', 'std::thread', 'std::task'], correctAnswer: 'std::future' }},
+            { id: 'memory-ordering-65', title: 'Memory Ordering', description: 'Controlling memory access order', level: 33, content: 'Memory ordering controls how memory operations are reordered...', quiz: { question: 'Which memory order provides no synchronization?', options: ['memory_order_relaxed', 'memory_order_acquire', 'memory_order_release', 'memory_order_seq_cst'], correctAnswer: 'memory_order_relaxed' }},
+            { id: 'lock-free-66', title: 'Lock-Free Programming', description: 'Programming without locks', level: 33, content: 'Lock-free programming avoids traditional locking...', quiz: { question: 'What operation is fundamental to lock-free programming?', options: ['Compare-and-swap', 'Load-and-store', 'Read-and-write', 'Test-and-set'], correctAnswer: 'Compare-and-swap' }},
+            { id: 'template-metaprogramming-67', title: 'Template Metaprogramming', description: 'Compile-time computation', level: 34, content: 'Template metaprogramming performs computation at compile time...', quiz: { question: 'When does template metaprogramming execute?', options: ['Compile time', 'Runtime', 'Link time', 'Debug time'], correctAnswer: 'Compile time' }},
+            { id: 'expression-templates-68', title: 'Expression Templates', description: 'Optimizing mathematical expressions', level: 34, content: 'Expression templates optimize mathematical computations...', quiz: { question: 'What do expression templates eliminate?', options: ['Temporary objects', 'Function calls', 'Memory allocation', 'Type checking'], correctAnswer: 'Temporary objects' }},
+            { id: 'policy-based-design-69', title: 'Policy-Based Design', description: 'Flexible class design', level: 35, content: 'Policy-based design creates flexible, reusable classes...', quiz: { question: 'What are policies in policy-based design?', options: ['Template parameters', 'Function parameters', 'Class members', 'Global variables'], correctAnswer: 'Template parameters' }},
+            { id: 'crtp-70', title: 'CRTP', description: 'Curiously Recurring Template Pattern', level: 35, content: 'CRTP is a template pattern where a class inherits from a template instantiation of itself...', quiz: { question: 'What does CRTP stand for?', options: ['Curiously Recurring Template Pattern', 'Class Recursive Template Pattern', 'Compile Recursive Template Pattern', 'Custom Recurring Template Pattern'], correctAnswer: 'Curiously Recurring Template Pattern' }},
+            { id: 'tag-dispatching-71', title: 'Tag Dispatching', description: 'Compile-time function selection', level: 36, content: 'Tag dispatching selects functions at compile time...', quiz: { question: 'What are tags in tag dispatching?', options: ['Empty types', 'Function pointers', 'Template parameters', 'Class members'], correctAnswer: 'Empty types' }},
+            { id: 'enable-if-72', title: 'Enable If', description: 'Conditional template instantiation', level: 36, content: 'Enable_if conditionally enables template instantiations...', quiz: { question: 'What does std::enable_if do?', options: ['Conditionally enables templates', 'Enables all templates', 'Disables templates', 'Optimizes templates'], correctAnswer: 'Conditionally enables templates' }},
+            { id: 'allocators-73', title: 'Custom Allocators', description: 'Memory allocation strategies', level: 37, content: 'Custom allocators provide specialized memory management...', quiz: { question: 'What method allocates memory in an allocator?', options: ['allocate', 'malloc', 'new', 'get_memory'], correctAnswer: 'allocate' }},
+            { id: 'placement-new-74', title: 'Placement New', description: 'Constructing objects at specific locations', level: 37, content: 'Placement new constructs objects at predetermined memory locations...', quiz: { question: 'What does placement new do?', options: ['Constructs at specific location', 'Allocates new memory', 'Deletes objects', 'Copies objects'], correctAnswer: 'Constructs at specific location' }},
+            { id: 'custom-iterators-75', title: 'Custom Iterators', description: 'Creating your own iterators', level: 38, content: 'Custom iterators allow traversal of custom containers...', quiz: { question: 'What operator must iterators implement?', options: ['operator++', 'operator--', 'operator[]', 'operator()'], correctAnswer: 'operator++' }},
+            { id: 'function-objects-76', title: 'Function Objects', description: 'Callable objects', level: 38, content: 'Function objects are objects that can be called like functions...', quiz: { question: 'What operator makes an object callable?', options: ['operator()', 'operator[]', 'operator->', 'operator*'], correctAnswer: 'operator()' }},
+            { id: 'adl-77', title: 'Argument Dependent Lookup', description: 'Name lookup rules', level: 39, content: 'ADL finds functions based on argument types...', quiz: { question: 'What is ADL also known as?', options: ['Koenig lookup', 'Template lookup', 'Function lookup', 'Argument lookup'], correctAnswer: 'Koenig lookup' }},
+            { id: 'two-phase-lookup-78', title: 'Two-Phase Lookup', description: 'Template name resolution', level: 39, content: 'Two-phase lookup resolves names in templates...', quiz: { question: 'When does the second phase of lookup occur?', options: ['Template instantiation', 'Template definition', 'Compilation start', 'Link time'], correctAnswer: 'Template instantiation' }},
+            { id: 'undefined-behavior-79', title: 'Undefined Behavior', description: 'Understanding UB in C++', level: 40, content: 'Undefined behavior can cause unpredictable program behavior...', quiz: { question: 'What happens with undefined behavior?', options: ['Anything can happen', 'Program crashes', 'Compilation error', 'Runtime error'], correctAnswer: 'Anything can happen' }},
+            { id: 'optimization-80', title: 'Compiler Optimizations', description: 'How compilers optimize code', level: 40, content: 'Compilers perform various optimizations to improve performance...', quiz: { question: 'What is loop unrolling?', options: ['Expanding loop iterations', 'Removing loops', 'Nested loops', 'Infinite loops'], correctAnswer: 'Expanding loop iterations' }},
+
+            // Generate remaining lessons (81-800+)
+            ...Array.from({length: 720}, (_, i) => {
+                const lessonNum = i + 81;
+                const level = Math.floor(lessonNum / 20) + 1;
+                const topics = [
+                    'Advanced Templates', 'Memory Management', 'Performance Optimization', 'Design Patterns',
+                    'Concurrent Programming', 'Network Programming', 'Graphics Programming', 'Game Development',
+                    'Embedded Systems', 'Real-time Systems', 'Database Programming', 'Web Development',
+                    'Mobile Development', 'Machine Learning', 'Artificial Intelligence', 'Cryptography',
+                    'Compiler Design', 'Operating Systems', 'Distributed Systems', 'Microservices',
+                    'Cloud Computing', 'DevOps', 'Testing', 'Debugging', 'Profiling', 'Security',
+                    'Code Review', 'Documentation', 'Version Control', 'Build Systems'
+                ];
+                
+                const questions = [
+                    { q: 'What is the time complexity of binary search?', opts: ['O(log n)', 'O(n)', 'O(n²)', 'O(1)'], ans: 'O(log n)' },
+                    { q: 'Which sorting algorithm is most efficient for large datasets?', opts: ['Quick sort', 'Bubble sort', 'Selection sort', 'Insertion sort'], ans: 'Quick sort' },
+                    { q: 'What does RAII stand for?', opts: ['Resource Acquisition Is Initialization', 'Random Access Iterator Interface', 'Runtime Application Interface', 'Recursive Algorithm Implementation'], ans: 'Resource Acquisition Is Initialization' },
+                    { q: 'Which design pattern ensures only one instance exists?', opts: ['Singleton', 'Factory', 'Observer', 'Strategy'], ans: 'Singleton' },
+                    { q: 'What is the purpose of virtual destructors?', opts: ['Proper cleanup in inheritance', 'Memory optimization', 'Performance improvement', 'Code reusability'], ans: 'Proper cleanup in inheritance' },
+                    { q: 'Which container provides O(1) insertion and deletion?', opts: ['std::list', 'std::vector', 'std::array', 'std::deque'], ans: 'std::list' },
+                    { q: 'What is move constructor used for?', opts: ['Efficient resource transfer', 'Object copying', 'Memory allocation', 'Type conversion'], ans: 'Efficient resource transfer' },
+                    { q: 'Which keyword prevents function overriding?', opts: ['final', 'const', 'static', 'virtual'], ans: 'final' },
+                    { q: 'What is the diamond problem in inheritance?', opts: ['Ambiguous member access', 'Memory leak', 'Compilation error', 'Runtime error'], ans: 'Ambiguous member access' },
+                    { q: 'Which smart pointer has unique ownership?', opts: ['unique_ptr', 'shared_ptr', 'weak_ptr', 'auto_ptr'], ans: 'unique_ptr' },
+                    { q: 'What does std::forward preserve?', opts: ['Value category', 'Object type', 'Memory address', 'Function signature'], ans: 'Value category' },
+                    { q: 'Which C++20 feature replaces SFINAE?', opts: ['Concepts', 'Modules', 'Coroutines', 'Ranges'], ans: 'Concepts' },
+                    { q: 'What is the purpose of std::optional?', opts: ['Represent optional values', 'Memory management', 'Thread safety', 'Type erasure'], ans: 'Represent optional values' },
+                    { q: 'Which algorithm complexity is best for searching?', opts: ['O(log n)', 'O(n)', 'O(n log n)', 'O(n²)'], ans: 'O(log n)' },
+                    { q: 'What does consteval guarantee?', opts: ['Compile-time evaluation', 'Runtime evaluation', 'No evaluation', 'Conditional evaluation'], ans: 'Compile-time evaluation' },
+                    { q: 'Which pattern decouples abstraction from implementation?', opts: ['Bridge', 'Adapter', 'Facade', 'Proxy'], ans: 'Bridge' },
+                    { q: 'What is the purpose of std::variant?', opts: ['Type-safe union', 'Memory allocation', 'Thread synchronization', 'Error handling'], ans: 'Type-safe union' },
+                    { q: 'Which container is best for frequent insertions?', opts: ['std::list', 'std::vector', 'std::array', 'std::string'], ans: 'std::list' },
+                    { q: 'What does noexcept specify?', opts: ['Function won\'t throw', 'Function is pure', 'Function is const', 'Function is virtual'], ans: 'Function won\'t throw' },
+                    { q: 'Which C++ version introduced auto?', opts: ['C++11', 'C++98', 'C++03', 'C++14'], ans: 'C++11' }
+                ];
+                
+                const randomQuestion = questions[Math.floor(Math.random() * questions.length)];
+                const topic = topics[Math.floor(Math.random() * topics.length)];
+                
+                return {
+                    id: `lesson-${lessonNum}`,
+                    title: `${topic} ${Math.floor(Math.random() * 100) + 1}`,
+                    description: `Advanced concepts in ${topic.toLowerCase()}`,
+                    level: level,
+                    content: `This lesson covers advanced concepts in ${topic.toLowerCase()}. You'll learn about implementation details, best practices, and real-world applications.`,
+                    quiz: {
+                        question: randomQuestion.q,
+                        options: randomQuestion.opts,
+                        correctAnswer: randomQuestion.ans
+                    }
+                };
+            })
+        ];
+
+        // Function to shuffle array
+        function shuffleArray(array) {
+            const shuffled = [...array];
+            for (let i = shuffled.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+            }
+            return shuffled;
+        }
+
+        // Global state
+        let currentLesson = null;
+        let userProgress = [];
+        let selectedOption = null;
+        let quizAnswered = false;
+        let isWaitingForInput = false;
+        let inputQueue = [];
+        let currentInputIndex = 0;
+
+        // Data SDK handler
+        const dataHandler = {
+            onDataChanged(data) {
+                userProgress = data;
+                updateUI();
+            }
+        };
+
+        // C++ Code Examples for practice
+        const codeExamples = [
+            {
+                title: "Hello World",
+                code: `#include <iostream>
+using namespace std;
+
+int main() {
+    cout << "Hello, World!" << endl;
+    return 0;
+}`
+            },
+            {
+                title: "Variables and Input",
+                code: `#include <iostream>
+using namespace std;
+
+int main() {
+    string name;
+    int age;
+    
+    cout << "Enter your name: ";
+    cin >> name;
+    cout << "Enter your age: ";
+    cin >> age;
+    
+    cout << "Hello " << name << ", you are " << age << " years old!" << endl;
+    return 0;
+}`
+            },
+            {
+                title: "Interactive Calculator",
+                code: `#include <iostream>
+using namespace std;
+
+int main() {
+    double num1, num2;
+    char operation;
+    
+    cout << "Enter first number: ";
+    cin >> num1;
+    cout << "Enter operation (+, -, *, /): ";
+    cin >> operation;
+    cout << "Enter second number: ";
+    cin >> num2;
+    
+    double result;
+    if(operation == '+') {
+        result = num1 + num2;
+    } else if(operation == '-') {
+        result = num1 - num2;
+    } else if(operation == '*') {
+        result = num1 * num2;
+    } else if(operation == '/') {
+        result = num1 / num2;
+    }
+    
+    cout << num1 << " " << operation << " " << num2 << " = " << result << endl;
+    return 0;
+}`
+            },
+            {
+                title: "Number Guessing Game",
+                code: `#include <iostream>
+using namespace std;
+
+int main() {
+    int secretNumber = 42;
+    int guess;
+    
+    cout << "Guess the number (1-100): ";
+    cin >> guess;
+    
+    if(guess == secretNumber) {
+        cout << "Congratulations! You guessed it!" << endl;
+    } else if(guess < secretNumber) {
+        cout << "Too low! The number was " << secretNumber << endl;
+    } else {
+        cout << "Too high! The number was " << secretNumber << endl;
+    }
+    
+    return 0;
+}`
+            },
+            {
+                title: "Personal Info Collector",
+                code: `#include <iostream>
+using namespace std;
+
+int main() {
+    string firstName, lastName;
+    int age;
+    double height;
+    
+    cout << "Enter your first name: ";
+    cin >> firstName;
+    cout << "Enter your last name: ";
+    cin >> lastName;
+    cout << "Enter your age: ";
+    cin >> age;
+    cout << "Enter your height (in meters): ";
+    cin >> height;
+    
+    cout << "\\n=== Your Information ===" << endl;
+    cout << "Full Name: " << firstName << " " << lastName << endl;
+    cout << "Age: " << age << " years old" << endl;
+    cout << "Height: " << height << " meters" << endl;
+    
+    return 0;
+}`
+            },
+            {
+                title: "For Loop Example",
+                code: `#include <iostream>
+using namespace std;
+
+int main() {
+    cout << "Counting from 1 to 10:" << endl;
+    
+    for(int i = 1; i <= 10; i++) {
+        cout << i << " ";
+    }
+    cout << endl;
+    
+    return 0;
+}`
+            },
+            {
+                title: "Function Example",
+                code: `#include <iostream>
+using namespace std;
+
+int add(int a, int b) {
+    return a + b;
+}
+
+int main() {
+    int x = 5, y = 3;
+    int result = add(x, y);
+    
+    cout << x << " + " << y << " = " << result << endl;
+    return 0;
+}`
+            },
+            {
+                title: "Array Example",
+                code: `#include <iostream>
+using namespace std;
+
+int main() {
+    int numbers[5] = {10, 20, 30, 40, 50};
+    
+    cout << "Array elements: ";
+    for(int i = 0; i < 5; i++) {
+        cout << numbers[i] << " ";
+    }
+    cout << endl;
+    
+    return 0;
+}`
+            }
+        ];
+
+        // Built-in AI Code Assistant with Advanced Analysis
+        class BugersNetAI {
+            constructor() {
+                this.isVisible = true;
+                this.knowledgeBase = this.initializeKnowledgeBase();
+                this.conversationHistory = [];
+                this.currentAnalysis = null;
+            }
+
+            initializeKnowledgeBase() {
+                return {
+                    concepts: {
+                        'variables': 'Variables are containers that store data values. In C++, you must declare the type of variable.',
+                        'functions': 'Functions are reusable blocks of code that perform specific tasks. They help organize code.',
+                        'loops': 'Loops allow you to repeat code multiple times. Common types are for, while, and do-while.',
+                        'arrays': 'Arrays store multiple values of the same type in a single variable.',
+                        'pointers': 'Pointers store memory addresses of other variables, enabling dynamic memory management.',
+                        'classes': 'Classes are blueprints for creating objects, encapsulating data and methods together.',
+                        'inheritance': 'Inheritance allows classes to inherit properties and methods from other classes.',
+                        'polymorphism': 'Polymorphism allows objects of different types to be treated as instances of the same type.'
+                    },
+                    commonErrors: {
+                        'missing_semicolon': 'Every statement in C++ must end with a semicolon (;). This tells the compiler where one statement ends.',
+                        'missing_include': 'You need to include headers for the functions you use. For cout/cin, include <iostream>.',
+                        'missing_main': 'Every C++ program needs a main() function as the entry point where execution begins.',
+                        'missing_namespace': 'If using cout without std::, you need "using namespace std;" or use std::cout.',
+                        'unmatched_braces': 'Every opening brace { must have a matching closing brace }.',
+                        'wrong_assignment': 'Use = for assignment and == for comparison. They are different operations!'
+                    },
+                    bestPractices: {
+                        'naming': 'Use descriptive variable names like "studentAge" instead of "x" or "a".',
+                        'indentation': 'Proper indentation makes code readable. Use consistent spacing (2 or 4 spaces).',
+                        'comments': 'Add comments to explain complex logic: // This calculates the average',
+                        'constants': 'Use const for values that don\'t change: const int MAX_SIZE = 100;',
+                        'functions': 'Break large code into smaller functions for better organization and reusability.'
+                    }
+                };
+            }
+
+            analyzeCode(code) {
+                const analysis = {
+                    errors: [],
+                    warnings: [],
+                    suggestions: [],
+                    explanation: "",
+                    concepts: [],
+                    complexity: 'beginner',
+                    score: 0
+                };
+
+                // Enhanced syntax checking
+                this.checkBasicSyntax(code, analysis);
+                this.checkAdvancedPatterns(code, analysis);
+                this.identifyConcepts(code, analysis);
+                this.calculateComplexity(code, analysis);
+                this.generateExplanation(code, analysis);
+                this.calculateScore(analysis);
+
+                this.currentAnalysis = analysis;
+                return analysis;
+            }
+
+            checkBasicSyntax(code, analysis) {
+                // Include statements
+                if (!code.includes('#include')) {
+                    analysis.errors.push({
+                        type: 'missing_include',
+                        message: "Missing #include directive. You need headers like <iostream> for input/output.",
+                        solution: "Add #include <iostream> at the top of your file.",
+                        line: 1
+                    });
+                }
+
+                // Main function
+                if (!code.includes('int main()') && !code.includes('int main(')) {
+                    analysis.errors.push({
+                        type: 'missing_main',
+                        message: "Missing main() function. Every C++ program needs a main() function.",
+                        solution: "Add: int main() { /* your code here */ return 0; }",
+                        line: null
+                    });
+                }
+
+                // Namespace usage
+                if (code.includes('cout') && !code.includes('using namespace std') && !code.includes('std::cout')) {
+                    analysis.errors.push({
+                        type: 'missing_namespace',
+                        message: "Using 'cout' without proper namespace declaration.",
+                        solution: "Add 'using namespace std;' after includes, or use 'std::cout'",
+                        line: null
+                    });
+                }
+
+                // Return statement
+                if (!code.includes('return 0') && code.includes('int main')) {
+                    analysis.warnings.push({
+                        type: 'missing_return',
+                        message: "Missing 'return 0;' in main function.",
+                        solution: "Add 'return 0;' at the end of main() for good practice.",
+                        line: null
+                    });
+                }
+
+                // Semicolon checking
+                this.checkSemicolons(code, analysis);
+                
+                // Brace matching
+                this.checkBraceMatching(code, analysis);
+            }
+
+            checkSemicolons(code, analysis) {
+                const lines = code.split('\n');
+                lines.forEach((line, index) => {
+                    const trimmed = line.trim();
+                    if (this.needsSemicolon(trimmed)) {
+                        analysis.warnings.push({
+                            type: 'missing_semicolon',
+                            message: `Line ${index + 1}: Statement might be missing a semicolon.`,
+                            solution: "Add a semicolon (;) at the end of the statement.",
+                            line: index + 1
+                        });
+                    }
+                });
+            }
+
+            needsSemicolon(line) {
+                return line && 
+                       !line.startsWith('#') && 
+                       !line.startsWith('//') && 
+                       !line.endsWith('{') && 
+                       !line.endsWith('}') && 
+                       !line.endsWith(';') && 
+                       line !== 'using namespace std' &&
+                       !line.includes('int main(') &&
+                       !line.includes('for(') &&
+                       !line.includes('while(') &&
+                       !line.includes('if(') &&
+                       !line.includes('else') &&
+                       !line.includes('switch(') &&
+                       line.length > 0;
+            }
+
+            checkBraceMatching(code, analysis) {
+                let braceCount = 0;
+                let inString = false;
+                let inComment = false;
+                
+                for (let i = 0; i < code.length; i++) {
+                    const char = code[i];
+                    const nextChar = code[i + 1];
+                    
+                    // Handle string literals
+                    if (char === '"' && !inComment) {
+                        inString = !inString;
+                        continue;
+                    }
+                    
+                    // Handle comments
+                    if (char === '/' && nextChar === '/' && !inString) {
+                        inComment = true;
+                        continue;
+                    }
+                    
+                    if (char === '\n') {
+                        inComment = false;
+                        continue;
+                    }
+                    
+                    if (!inString && !inComment) {
+                        if (char === '{') braceCount++;
+                        if (char === '}') braceCount--;
+                    }
+                }
+                
+                if (braceCount !== 0) {
+                    analysis.errors.push({
+                        type: 'unmatched_braces',
+                        message: "Unmatched braces detected. Every { needs a matching }.",
+                        solution: "Check that all opening braces have corresponding closing braces.",
+                        line: null
+                    });
+                }
+            }
+
+            checkAdvancedPatterns(code, analysis) {
+                // Variable naming
+                const variablePattern = /\b(int|float|double|char|string|bool)\s+([a-zA-Z_][a-zA-Z0-9_]*)/g;
+                let match;
+                while ((match = variablePattern.exec(code)) !== null) {
+                    const varName = match[2];
+                    if (varName.length === 1 && !['i', 'j', 'k', 'x', 'y', 'z'].includes(varName)) {
+                        analysis.suggestions.push({
+                            type: 'naming',
+                            message: `Variable '${varName}' has a non-descriptive name.`,
+                            solution: "Use descriptive names like 'studentAge' instead of single letters.",
+                            line: null
+                        });
+                    }
+                }
+
+                // Magic numbers
+                const numberPattern = /\b\d{2,}\b/g;
+                if (numberPattern.test(code) && !code.includes('const')) {
+                    analysis.suggestions.push({
+                        type: 'magic_numbers',
+                        message: "Consider using named constants for large numbers.",
+                        solution: "Define constants: const int MAX_SIZE = 100;",
+                        line: null
+                    });
+                }
+
+                // Memory leaks (basic detection)
+                if (code.includes('new ') && !code.includes('delete')) {
+                    analysis.warnings.push({
+                        type: 'memory_leak',
+                        message: "Potential memory leak: 'new' without corresponding 'delete'.",
+                        solution: "Always pair 'new' with 'delete' or use smart pointers.",
+                        line: null
+                    });
+                }
+            }
+
+            identifyConcepts(code, analysis) {
+                const concepts = [];
+                
+                if (code.includes('int ') || code.includes('float ') || code.includes('double ')) {
+                    concepts.push('variables');
+                }
+                if (code.includes('for(') || code.includes('while(')) {
+                    concepts.push('loops');
+                }
+                if (code.includes('if(')) {
+                    concepts.push('conditionals');
+                }
+                if (code.includes('[]')) {
+                    concepts.push('arrays');
+                }
+                if (code.includes('*') && code.includes('&')) {
+                    concepts.push('pointers');
+                }
+                if (code.includes('class ')) {
+                    concepts.push('classes');
+                }
+                if (code.includes('public:') || code.includes('private:')) {
+                    concepts.push('access_modifiers');
+                }
+                if (code.includes('virtual')) {
+                    concepts.push('polymorphism');
+                }
+                
+                analysis.concepts = concepts;
+            }
+
+            calculateComplexity(code, analysis) {
+                let complexity = 0;
+                
+                // Count control structures
+                complexity += (code.match(/if\s*\(/g) || []).length;
+                complexity += (code.match(/for\s*\(/g) || []).length;
+                complexity += (code.match(/while\s*\(/g) || []).length;
+                complexity += (code.match(/switch\s*\(/g) || []).length;
+                
+                // Count functions
+                complexity += (code.match(/\w+\s+\w+\s*\([^)]*\)\s*{/g) || []).length;
+                
+                // Count classes
+                complexity += (code.match(/class\s+\w+/g) || []).length * 2;
+                
+                if (complexity <= 2) analysis.complexity = 'beginner';
+                else if (complexity <= 5) analysis.complexity = 'intermediate';
+                else analysis.complexity = 'advanced';
+            }
+
+            generateExplanation(code, analysis) {
+                let explanation = "";
+                
+                if (analysis.concepts.length > 0) {
+                    explanation += "🔍 **Code Analysis:** Your code demonstrates ";
+                    explanation += analysis.concepts.map(concept => 
+                        this.knowledgeBase.concepts[concept] || concept
+                    ).join(", ");
+                    explanation += "\n\n";
+                }
+                
+                if (code.includes('cout')) {
+                    explanation += "📤 **Output Operations:** Great! You're using cout for output. ";
+                    explanation += "This displays information to the user.\n\n";
+                }
+                
+                if (code.includes('cin')) {
+                    explanation += "📥 **Input Operations:** Excellent! You're using cin for input. ";
+                    explanation += "This makes your program interactive.\n\n";
+                }
+                
+                if (analysis.concepts.includes('loops')) {
+                    explanation += "🔄 **Loop Usage:** You're using loops effectively! ";
+                    explanation += "Loops are powerful for automating repetitive tasks.\n\n";
+                }
+                
+                if (analysis.concepts.includes('conditionals')) {
+                    explanation += "🤔 **Decision Making:** Your code uses conditional statements. ";
+                    explanation += "This allows your program to make intelligent decisions.\n\n";
+                }
+                
+                if (explanation === "") {
+                    explanation = "🚀 **Getting Started:** Keep coding! Try adding some output with 'cout' or input with 'cin' to make your program more interactive.";
+                }
+                
+                analysis.explanation = explanation.trim();
+            }
+
+            calculateScore(analysis) {
+                let score = 50; // Base score
+                
+                // Deduct for errors
+                score -= analysis.errors.length * 15;
+                
+                // Deduct for warnings
+                score -= analysis.warnings.length * 5;
+                
+                // Add for good practices
+                score += analysis.concepts.length * 10;
+                
+                // Bonus for complexity
+                if (analysis.complexity === 'intermediate') score += 10;
+                if (analysis.complexity === 'advanced') score += 20;
+                
+                analysis.score = Math.max(0, Math.min(100, score));
+            }
+
+            simulateExecution(code) {
+                const output = [];
+                
+                try {
+                    const analysis = this.analyzeCode(code);
+                    if (analysis.errors.length > 0) {
+                        return {
+                            success: false,
+                            output: analysis.errors.map(e => e.message).join('\n'),
+                            type: 'error'
+                        };
+                    }
+
+                    // Check if code needs input
+                    const needsInput = this.checkForInputStatements(code);
+                    if (needsInput.length > 0) {
+                        return {
+                            success: true,
+                            output: "✅ Program compiled successfully!\n🔄 Program is waiting for input...",
+                            type: 'input_required',
+                            inputPrompts: needsInput
+                        };
+                    }
+
+                    // Enhanced output simulation
+                    this.simulateOutputStatements(code, output);
+                    this.simulateLoops(code, output);
+                    this.simulateConditionals(code, output);
+                    
+                    if (output.length === 0) {
+                        output.push("✅ Program compiled and executed successfully!");
+                        output.push("💡 Tip: Add cout statements to see output results");
+                    }
+
+                    return {
+                        success: true,
+                        output: output.join('\n'),
+                        type: 'success'
+                    };
+
+                } catch (error) {
+                    return {
+                        success: false,
+                        output: "💥 Runtime error: " + error.message,
+                        type: 'error'
+                    };
+                }
+            }
+
+            checkForInputStatements(code) {
+                const inputPrompts = [];
+                
+                // Look for cin statements and extract variable names
+                const cinPattern = /cin\s*>>\s*([a-zA-Z_][a-zA-Z0-9_]*)/g;
+                let match;
+                while ((match = cinPattern.exec(code)) !== null) {
+                    const varName = match[1];
+                    
+                    // Try to find a prompt before this cin statement
+                    const lines = code.split('\n');
+                    let prompt = `Enter value for ${varName}:`;
+                    
+                    // Look for cout statements before cin
+                    for (let i = 0; i < lines.length; i++) {
+                        if (lines[i].includes(`cin >> ${varName}`)) {
+                            // Check previous lines for cout statements
+                            for (let j = Math.max(0, i - 3); j < i; j++) {
+                                const coutMatch = lines[j].match(/cout\s*<<\s*"([^"]+)"/);
+                                if (coutMatch) {
+                                    prompt = coutMatch[1];
+                                    break;
+                                }
+                            }
+                            break;
+                        }
+                    }
+                    
+                    inputPrompts.push({
+                        variable: varName,
+                        prompt: prompt,
+                        type: this.getVariableType(code, varName)
+                    });
+                }
+                
+                return inputPrompts;
+            }
+
+            getVariableType(code, varName) {
+                const typePattern = new RegExp(`\\b(int|float|double|string|char)\\s+${varName}\\b`);
+                const match = code.match(typePattern);
+                return match ? match[1] : 'string';
+            }
+
+            processInputAndContinue(code, inputs) {
+                const output = [];
+                
+                try {
+                    // Simulate execution with provided inputs
+                    this.simulateOutputWithInputs(code, inputs, output);
+                    this.simulateLoops(code, output);
+                    this.simulateConditionals(code, output);
+                    
+                    if (output.length === 0) {
+                        output.push("✅ Program executed successfully with your input!");
+                    }
+
+                    return {
+                        success: true,
+                        output: output.join('\n'),
+                        type: 'success'
+                    };
+
+                } catch (error) {
+                    return {
+                        success: false,
+                        output: "💥 Runtime error: " + error.message,
+                        type: 'error'
+                    };
+                }
+            }
+
+            simulateOutputWithInputs(code, inputs, output) {
+                const lines = code.split('\n');
+                let inputIndex = 0;
+                
+                for (let i = 0; i < lines.length; i++) {
+                    const line = lines[i].trim();
+                    
+                    // Handle cout statements
+                    const coutMatch = line.match(/cout\s*<<\s*"([^"]+)"/);
+                    if (coutMatch) {
+                        output.push(coutMatch[1]);
+                    }
+                    
+                    // Handle cin statements
+                    const cinMatch = line.match(/cin\s*>>\s*([a-zA-Z_][a-zA-Z0-9_]*)/);
+                    if (cinMatch && inputIndex < inputs.length) {
+                        const varName = cinMatch[1];
+                        const inputValue = inputs[inputIndex];
+                        output.push(`📥 Input received: ${inputValue}`);
+                        
+                        // Look for subsequent cout statements that use this variable
+                        for (let j = i + 1; j < lines.length; j++) {
+                            if (lines[j].includes(`<< ${varName}`)) {
+                                const outputMatch = lines[j].match(/cout\s*<<\s*"([^"]*)".*<<\s*\w+/);
+                                if (outputMatch) {
+                                    output.push(outputMatch[1] + inputValue);
+                                }
+                                break;
+                            }
+                        }
+                        
+                        inputIndex++;
+                    }
+                }
+            }
+
+            simulateOutputStatements(code, output) {
+                // Extract cout statements with better parsing
+                const coutPattern = /cout\s*<<\s*"([^"]+)"/g;
+                let match;
+                while ((match = coutPattern.exec(code)) !== null) {
+                    output.push(match[1]);
+                }
+                
+                // Handle endl and \n
+                if (code.includes('endl') || code.includes('\\n')) {
+                    // Add line breaks where appropriate
+                }
+            }
+
+            simulateLoops(code, output) {
+                // Simple loop simulation
+                if (code.includes('for(int i = 1; i <= 10; i++)')) {
+                    output.push("🔢 Loop output: 1 2 3 4 5 6 7 8 9 10");
+                } else if (code.includes('for(') && code.includes('i++')) {
+                    output.push("🔄 Loop executed successfully");
+                }
+            }
+
+            simulateConditionals(code, output) {
+                if (code.includes('if(') && code.includes('cout')) {
+                    output.push("✅ Conditional logic executed");
+                }
+            }
+
+            addMessage(message, type = 'info') {
+                const aiContent = document.getElementById('aiContent');
+                const messageDiv = document.createElement('div');
+                messageDiv.className = 'ai-message';
+                
+                const timestamp = new Date().toLocaleTimeString();
+                
+                messageDiv.innerHTML = `
+                    <div class="ai-avatar">🤖</div>
+                    <div class="ai-text">
+                        <div style="font-size: 0.8rem; color: #718096; margin-bottom: 5px;">${timestamp}</div>
+                        ${message}
+                    </div>
+                `;
+                
+                aiContent.appendChild(messageDiv);
+                aiContent.scrollTop = aiContent.scrollHeight;
+                
+                // Store in conversation history
+                this.conversationHistory.push({
+                    timestamp: new Date(),
+                    message: message,
+                    type: type
+                });
+            }
+
+            generateDetailedFeedback(analysis) {
+                let feedback = '<div class="ai-detailed-feedback">';
+                
+                // Score display
+                feedback += `<div class="score-display">
+                    <strong>📊 Code Quality Score: ${analysis.score}/100</strong>
+                    <div class="score-bar">
+                        <div class="score-fill" style="width: ${analysis.score}%; background: ${this.getScoreColor(analysis.score)}"></div>
+                    </div>
+                </div>`;
+                
+                // Errors section
+                if (analysis.errors.length > 0) {
+                    feedback += '<div class="error-section"><h4>🚨 Errors to Fix:</h4>';
+                    analysis.errors.forEach((error, index) => {
+                        feedback += `<div class="error-item">
+                            <strong>${index + 1}. ${error.message}</strong><br>
+                            <span class="solution">💡 Solution: ${error.solution}</span>
+                        </div>`;
+                    });
+                    feedback += '</div>';
+                }
+                
+                // Warnings section
+                if (analysis.warnings.length > 0) {
+                    feedback += '<div class="warning-section"><h4>⚠️ Warnings:</h4>';
+                    analysis.warnings.forEach((warning, index) => {
+                        feedback += `<div class="warning-item">
+                            <strong>${index + 1}. ${warning.message}</strong><br>
+                            <span class="solution">💡 Suggestion: ${warning.solution}</span>
+                        </div>`;
+                    });
+                    feedback += '</div>';
+                }
+                
+                // Suggestions section
+                if (analysis.suggestions.length > 0) {
+                    feedback += '<div class="suggestion-section"><h4>💡 Improvement Suggestions:</h4>';
+                    analysis.suggestions.forEach((suggestion, index) => {
+                        feedback += `<div class="suggestion-item">
+                            <strong>${index + 1}. ${suggestion.message}</strong><br>
+                            <span class="solution">✨ Tip: ${suggestion.solution}</span>
+                        </div>`;
+                    });
+                    feedback += '</div>';
+                }
+                
+                // Concepts learned
+                if (analysis.concepts.length > 0) {
+                    feedback += '<div class="concepts-section"><h4>🎓 Concepts You\'re Using:</h4>';
+                    feedback += '<div class="concept-tags">';
+                    analysis.concepts.forEach(concept => {
+                        feedback += `<span class="concept-tag">${concept}</span>`;
+                    });
+                    feedback += '</div></div>';
+                }
+                
+                // Explanation
+                feedback += `<div class="explanation-section">
+                    <h4>📝 Code Explanation:</h4>
+                    <p>${analysis.explanation}</p>
+                </div>`;
+                
+                // Next steps
+                feedback += this.generateNextSteps(analysis);
+                
+                feedback += '</div>';
+                return feedback;
+            }
+
+            generateNextSteps(analysis) {
+                let nextSteps = '<div class="next-steps"><h4>🚀 Next Steps:</h4><ul>';
+                
+                if (analysis.errors.length > 0) {
+                    nextSteps += '<li>Fix the errors highlighted above to get your code running</li>';
+                } else if (analysis.warnings.length > 0) {
+                    nextSteps += '<li>Address the warnings to improve code quality</li>';
+                } else {
+                    nextSteps += '<li>Great job! Your code is working well</li>';
+                }
+                
+                if (analysis.complexity === 'beginner') {
+                    nextSteps += '<li>Try adding loops or conditional statements to make it more complex</li>';
+                    nextSteps += '<li>Experiment with different data types and variables</li>';
+                } else if (analysis.complexity === 'intermediate') {
+                    nextSteps += '<li>Consider adding functions to organize your code better</li>';
+                    nextSteps += '<li>Try working with arrays or user input</li>';
+                } else {
+                    nextSteps += '<li>Excellent complexity! Consider exploring object-oriented concepts</li>';
+                    nextSteps += '<li>Look into advanced C++ features like templates or smart pointers</li>';
+                }
+                
+                nextSteps += '<li>Keep practicing and experimenting with different coding patterns</li>';
+                nextSteps += '</ul></div>';
+                
+                return nextSteps;
+            }
+
+            getScoreColor(score) {
+                if (score >= 80) return '#38a169';
+                if (score >= 60) return '#d69e2e';
+                return '#e53e3e';
+            }
+
+            toggle() {
+                const assistant = document.getElementById('aiAssistant');
+                const toggleBtn = document.getElementById('toggleAI');
+                
+                this.isVisible = !this.isVisible;
+                
+                if (this.isVisible) {
+                    assistant.style.display = 'block';
+                    toggleBtn.textContent = 'Hide AI';
+                } else {
+                    assistant.style.display = 'none';
+                    toggleBtn.textContent = 'Show AI';
+                }
+            }
+
+            clearHistory() {
+                const aiContent = document.getElementById('aiContent');
+                aiContent.innerHTML = `
+                    <div class="ai-message">
+                        <div class="ai-avatar">🤖</div>
+                        <div class="ai-text">
+                            <strong>Hello! I'm your built-in C++ coding assistant.</strong><br>
+                            I'll analyze your code in real-time, identify errors, suggest improvements, and help you learn C++ concepts. 
+                            Start coding to see my analysis!
+                        </div>
+                    </div>
+                `;
+                this.conversationHistory = [];
+            }
+        }
+
+        // Initialize Built-in AI Assistant
+        const aiAssistant = new BugersNetAI();
+
+        // Terminal functionality
+        function runCode() {
+            const code = document.getElementById('codeEditor').value;
+            const output = document.getElementById('terminalOutput');
+            const runBtn = document.getElementById('runCode');
+            
+            // Reset input state
+            isWaitingForInput = false;
+            inputQueue = [];
+            currentInputIndex = 0;
+            hideInputTerminal();
+            
+            // Show loading state
+            runBtn.disabled = true;
+            runBtn.innerHTML = '⏳ Compiling...';
+            
+            // Add compilation message
+            addOutputLine('Compiling C++ code...', 'info');
+            
+            setTimeout(() => {
+                // Simulate compilation and execution
+                const result = aiAssistant.simulateExecution(code);
+                
+                if (result.success) {
+                    addOutputLine('Compilation successful!', 'success');
+                    
+                    if (result.type === 'input_required') {
+                        addOutputLine(result.output, 'info');
+                        showInputTerminal(result.inputPrompts);
+                        isWaitingForInput = true;
+                        inputQueue = result.inputPrompts;
+                        currentInputIndex = 0;
+                    } else {
+                        addOutputLine('Program output:', 'info');
+                        addOutputLine(result.output, 'success');
+                    }
+                } else {
+                    addOutputLine('Compilation failed!', 'error');
+                    addOutputLine(result.output, 'error');
+                }
+                
+                // Analyze code with enhanced AI
+                const analysis = aiAssistant.analyzeCode(code);
+                const detailedFeedback = aiAssistant.generateDetailedFeedback(analysis);
+                
+                aiAssistant.addMessage(detailedFeedback);
+                
+                // Reset button
+                runBtn.disabled = false;
+                runBtn.innerHTML = '▶️ Run Code';
+            }, 1500);
+        }
+
+        function showInputTerminal(inputPrompts) {
+            const inputTerminal = document.getElementById('inputTerminal');
+            const inputPrompt = document.getElementById('inputPrompt');
+            const inputStatus = document.getElementById('inputStatus');
+            const userInput = document.getElementById('userInput');
+            
+            if (inputPrompts && inputPrompts.length > 0) {
+                inputPrompt.textContent = inputPrompts[0].prompt;
+                inputStatus.textContent = `Waiting for input (${currentInputIndex + 1}/${inputPrompts.length})...`;
+                userInput.value = '';
+                userInput.placeholder = `Enter ${inputPrompts[0].type} value...`;
+                
+                inputTerminal.style.display = 'block';
+                inputTerminal.classList.add('waiting');
+                userInput.focus();
+            }
+        }
+
+        function hideInputTerminal() {
+            const inputTerminal = document.getElementById('inputTerminal');
+            inputTerminal.style.display = 'none';
+            inputTerminal.classList.remove('waiting');
+        }
+
+        function sendInput() {
+            if (!isWaitingForInput || currentInputIndex >= inputQueue.length) return;
+            
+            const userInput = document.getElementById('userInput');
+            const inputValue = userInput.value.trim();
+            
+            if (!inputValue) {
+                // Show validation message
+                const inputStatus = document.getElementById('inputStatus');
+                inputStatus.textContent = 'Please enter a value!';
+                inputStatus.style.color = '#fc8181';
+                setTimeout(() => {
+                    inputStatus.style.color = '#68d391';
+                    inputStatus.textContent = `Waiting for input (${currentInputIndex + 1}/${inputQueue.length})...`;
+                }, 2000);
+                return;
+            }
+            
+            // Validate input type
+            const expectedType = inputQueue[currentInputIndex].type;
+            if (!validateInput(inputValue, expectedType)) {
+                const inputStatus = document.getElementById('inputStatus');
+                inputStatus.textContent = `Invalid ${expectedType} value! Please try again.`;
+                inputStatus.style.color = '#fc8181';
+                setTimeout(() => {
+                    inputStatus.style.color = '#68d391';
+                    inputStatus.textContent = `Waiting for input (${currentInputIndex + 1}/${inputQueue.length})...`;
+                }, 2000);
+                return;
+            }
+            
+            // Add input to output
+            addOutputLine(`> ${inputValue}`, 'info');
+            
+            // Store the input
+            inputQueue[currentInputIndex].value = inputValue;
+            currentInputIndex++;
+            
+            // Check if we need more inputs
+            if (currentInputIndex < inputQueue.length) {
+                // Show next input prompt
+                const inputPrompt = document.getElementById('inputPrompt');
+                const inputStatus = document.getElementById('inputStatus');
+                
+                inputPrompt.textContent = inputQueue[currentInputIndex].prompt;
+                inputStatus.textContent = `Waiting for input (${currentInputIndex + 1}/${inputQueue.length})...`;
+                inputStatus.style.color = '#68d391';
+                userInput.value = '';
+                userInput.placeholder = `Enter ${inputQueue[currentInputIndex].type} value...`;
+                userInput.focus();
+            } else {
+                // All inputs collected, continue execution
+                hideInputTerminal();
+                isWaitingForInput = false;
+                
+                addOutputLine('All inputs received. Continuing execution...', 'info');
+                
+                // Process the code with all inputs
+                const code = document.getElementById('codeEditor').value;
+                const inputs = inputQueue.map(item => item.value);
+                const result = aiAssistant.processInputAndContinue(code, inputs);
+                
+                setTimeout(() => {
+                    addOutputLine('Program output:', 'info');
+                    addOutputLine(result.output, result.success ? 'success' : 'error');
+                    addOutputLine('✅ Program execution completed!', 'success');
+                }, 500);
+            }
+        }
+
+        function validateInput(value, type) {
+            switch (type) {
+                case 'int':
+                    return /^-?\d+$/.test(value);
+                case 'float':
+                case 'double':
+                    return /^-?\d*\.?\d+$/.test(value);
+                case 'char':
+                    return value.length === 1;
+                case 'string':
+                    return true; // Strings can be anything
+                default:
+                    return true;
+            }
+        }
+
+        function addOutputLine(text, type = 'info') {
+            const output = document.getElementById('terminalOutput');
+            const line = document.createElement('div');
+            line.className = `output-line ${type}`;
+            line.textContent = text;
+            output.appendChild(line);
+            output.scrollTop = output.scrollHeight;
+        }
+
+        function clearTerminal() {
+            const output = document.getElementById('terminalOutput');
+            output.innerHTML = `
+                <div class="output-line system">BUGERSNET C++ Terminal v1.0</div>
+                <div class="output-line system">Terminal cleared. Ready for new code execution.</div>
+            `;
+        }
+
+        function loadExample() {
+            const randomExample = codeExamples[Math.floor(Math.random() * codeExamples.length)];
+            document.getElementById('codeEditor').value = randomExample.code;
+            updateLineCount();
+            
+            aiAssistant.addMessage(`<strong>📝 Loaded Example: ${randomExample.title}</strong><br>
+                This example demonstrates key C++ concepts. Try running it to see how it works, then modify it to experiment!`);
+        }
+
+        function updateLineCount() {
+            const code = document.getElementById('codeEditor').value;
+            const lines = code.split('\n').length;
+            document.getElementById('lineCount').textContent = `Lines: ${lines}`;
+        }
+
+        // Tab switching functionality
+        function switchTab(tabName) {
+            // Remove active class from all tabs and content
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+            
+            // Add active class to clicked tab and corresponding content
+            document.querySelector(`[data-tab="${tabName}"]`).classList.add('active');
+            document.getElementById(tabName === 'lesson' ? 'lessonContent' : 'practiceContent').classList.add('active');
+        }
+
+        // Initialize the application
+        async function initApp() {
+            // Initialize Data SDK
+            const initResult = await window.dataSdk.init(dataHandler);
+            if (!initResult.isOk) {
+                console.error("Failed to initialize data SDK");
+                return;
+            }
+
+            // Initialize Element SDK
+            if (window.elementSdk) {
+                await window.elementSdk.init({
+                    defaultConfig,
+                    onConfigChange: async (config) => {
+                        document.getElementById('platformTitle').textContent = config.platform_title || defaultConfig.platform_title;
+                        document.getElementById('welcomeMessage').textContent = config.welcome_message || defaultConfig.welcome_message;
+                        const startBtn = document.getElementById('startLearningBtn');
+                        if (startBtn) {
+                            startBtn.textContent = config.start_button_text || defaultConfig.start_button_text;
+                        }
+                    },
+                    mapToCapabilities: (config) => ({
+                        recolorables: [
+                            {
+                                get: () => config.primary_color || "#3182ce",
+                                set: (value) => {
+                                    if (window.elementSdk) {
+                                        window.elementSdk.setConfig({ primary_color: value });
+                                    }
+                                }
+                            },
+                            {
+                                get: () => config.success_color || "#38a169",
+                                set: (value) => {
+                                    if (window.elementSdk) {
+                                        window.elementSdk.setConfig({ success_color: value });
+                                    }
+                                }
+                            },
+                            {
+                                get: () => config.background_color || "#667eea",
+                                set: (value) => {
+                                    if (window.elementSdk) {
+                                        window.elementSdk.setConfig({ background_color: value });
+                                    }
+                                }
+                            }
+                        ],
+                        borderables: [],
+                        fontEditable: {
+                            get: () => config.font_family || "Segoe UI",
+                            set: (value) => {
+                                if (window.elementSdk) {
+                                    window.elementSdk.setConfig({ font_family: value });
+                                }
+                            }
+                        },
+                        fontSizeable: {
+                            get: () => config.font_size || 16,
+                            set: (value) => {
+                                if (window.elementSdk) {
+                                    window.elementSdk.setConfig({ font_size: value });
+                                }
+                            }
+                        }
+                    }),
+                    mapToEditPanelValues: (config) => new Map([
+                        ["platform_title", config.platform_title || defaultConfig.platform_title],
+                        ["welcome_message", config.welcome_message || defaultConfig.welcome_message],
+                        ["start_button_text", config.start_button_text || defaultConfig.start_button_text]
+                    ])
+                });
+            }
+
+            renderLessonList();
+            updateUI();
+            
+            // Event listeners for main app
+            document.getElementById('startLearningBtn').addEventListener('click', () => {
+                const firstLesson = lessons[0];
+                loadLesson(firstLesson);
+            });
+
+            // Event listeners for terminal
+            document.getElementById('runCode').addEventListener('click', runCode);
+            document.getElementById('clearTerminal').addEventListener('click', clearTerminal);
+            document.getElementById('loadExample').addEventListener('click', loadExample);
+            document.getElementById('clearOutput').addEventListener('click', clearTerminal);
+            document.getElementById('toggleAI').addEventListener('click', () => aiAssistant.toggle());
+            document.getElementById('clearAI').addEventListener('click', () => aiAssistant.clearHistory());
+            
+            // Input terminal event listeners
+            document.getElementById('sendInput').addEventListener('click', sendInput);
+            document.getElementById('userInput').addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    sendInput();
+                }
+            });
+            
+            // Tab switching
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const tabName = btn.dataset.tab;
+                    switchTab(tabName);
+                });
+            });
+
+            // Code editor events
+            const codeEditor = document.getElementById('codeEditor');
+            codeEditor.addEventListener('input', updateLineCount);
+            codeEditor.addEventListener('keydown', (e) => {
+                // Add tab support
+                if (e.key === 'Tab') {
+                    e.preventDefault();
+                    const start = codeEditor.selectionStart;
+                    const end = codeEditor.selectionEnd;
+                    codeEditor.value = codeEditor.value.substring(0, start) + '    ' + codeEditor.value.substring(end);
+                    codeEditor.selectionStart = codeEditor.selectionEnd = start + 4;
+                }
+            });
+
+            // Initialize line count
+            updateLineCount();
+        }
+
+        function renderLessonList() {
+            const lessonList = document.getElementById('lessonList');
+            lessonList.innerHTML = '';
+
+            lessons.forEach((lesson, index) => {
+                const isCompleted = userProgress.some(p => p.lesson_id === lesson.id && p.completed);
+                const isUnlocked = index === 0 || userProgress.some(p => p.lesson_id === lessons[index - 1].id && p.completed);
+                const isCurrent = currentLesson && currentLesson.id === lesson.id;
+
+                const lessonItem = document.createElement('div');
+                lessonItem.className = `lesson-item ${isCompleted ? 'completed' : ''} ${isCurrent ? 'current' : ''} ${!isUnlocked ? 'locked' : ''}`;
+                
+                lessonItem.innerHTML = `
+                    <div class="lesson-icon ${isCompleted ? 'completed' : isCurrent ? 'current' : 'locked'}">
+                        ${isCompleted ? '✓' : lesson.level}
+                    </div>
+                    <div class="lesson-info">
+                        <h3>${lesson.title}</h3>
+                        <p>Level ${lesson.level} • ${lesson.description}</p>
+                    </div>
+                `;
+
+                if (isUnlocked) {
+                    lessonItem.addEventListener('click', () => loadLesson(lesson));
+                }
+
+                lessonList.appendChild(lessonItem);
+            });
+        }
+
+        function loadLesson(lesson) {
+            currentLesson = lesson;
+            selectedOption = null;
+            quizAnswered = false;
+            
+            // Shuffle quiz options and track correct answer
+            const shuffledOptions = shuffleArray(lesson.quiz.options);
+            const correctAnswerIndex = shuffledOptions.indexOf(lesson.quiz.correctAnswer);
+            
+            // Store shuffled data for this quiz session
+            currentLesson.shuffledOptions = shuffledOptions;
+            currentLesson.correctIndex = correctAnswerIndex;
+            
+            const lessonContent = document.getElementById('lessonContent');
+            lessonContent.innerHTML = `
+                <div class="lesson-header">
+                    <h2 class="lesson-title">${lesson.title}</h2>
+                    <p class="lesson-description">Level ${lesson.level} • ${lesson.description}</p>
+                </div>
+
+                <div class="lesson-body">
+                    <h3>Lesson Content</h3>
+                    <p>${lesson.content}</p>
+                    
+                    <div class="code-example">
+                        <pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    cout &lt;&lt; "Hello, C++ World!" &lt;&lt; endl;
+    return 0;
+}</code></pre>
+                    </div>
+
+                    <div class="quiz-section">
+                        <h3>Quick Quiz</h3>
+                        <div class="question">${lesson.quiz.question}</div>
+                        <div class="options" id="quizOptions">
+                            ${shuffledOptions.map((option, index) => 
+                                `<div class="option" data-index="${index}" data-answer="${option}">${option}</div>`
+                            ).join('')}
+                        </div>
+                        <button class="btn btn-primary" id="submitQuiz" disabled>Submit Answer</button>
+                        <div id="quizFeedback"></div>
+                    </div>
+                </div>
+            `;
+
+            // Add quiz event listeners
+            const options = document.querySelectorAll('.option');
+            const submitBtn = document.getElementById('submitQuiz');
+            
+            options.forEach(option => {
+                option.addEventListener('click', () => {
+                    if (quizAnswered) return;
+                    
+                    options.forEach(opt => opt.classList.remove('selected'));
+                    option.classList.add('selected');
+                    selectedOption = parseInt(option.dataset.index);
+                    submitBtn.disabled = false;
+                });
+            });
+
+            submitBtn.addEventListener('click', submitQuiz);
+            renderLessonList();
+        }
+
+        async function submitQuiz() {
+            if (selectedOption === null || quizAnswered) return;
+            
+            quizAnswered = true;
+            const isCorrect = selectedOption === currentLesson.correctIndex;
+            const options = document.querySelectorAll('.option');
+            const feedback = document.getElementById('quizFeedback');
+            const submitBtn = document.getElementById('submitQuiz');
+
+            // Show correct/incorrect answers using shuffled positions
+            options.forEach((option, index) => {
+                if (index === currentLesson.correctIndex) {
+                    option.classList.add('correct');
+                } else if (index === selectedOption && !isCorrect) {
+                    option.classList.add('incorrect');
+                }
+            });
+
+            // Show feedback with explanation
+            const correctAnswer = currentLesson.quiz.correctAnswer;
+            feedback.innerHTML = `
+                <div class="feedback ${isCorrect ? 'correct' : 'incorrect'}">
+                    ${isCorrect ? 
+                        '🎉 Excellent! You got it right!' : 
+                        `❌ Not quite right. The correct answer is: <strong>${correctAnswer}</strong>`
+                    }
+                </div>
+            `;
+
+            // Update progress with loading state
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Saving...';
+            
+            const existingProgress = userProgress.find(p => p.lesson_id === currentLesson.id);
+            const score = isCorrect ? 100 : 50;
+            
+            try {
+                if (existingProgress) {
+                    existingProgress.completed = true;
+                    existingProgress.score = Math.max(existingProgress.score, score);
+                    existingProgress.attempts += 1;
+                    
+                    const updateResult = await window.dataSdk.update(existingProgress);
+                    if (!updateResult.isOk) {
+                        feedback.innerHTML += '<div class="feedback incorrect">Failed to save progress. Please try again.</div>';
+                        return;
+                    }
+                } else {
+                    if (userProgress.length >= 999) {
+                        feedback.innerHTML += '<div class="feedback incorrect">Maximum progress limit of 999 lessons reached. Please delete some progress first.</div>';
+                        return;
+                    }
+                    
+                    const newProgress = {
+                        lesson_id: currentLesson.id,
+                        completed: true,
+                        score: score,
+                        attempts: 1,
+                        completed_at: new Date().toISOString()
+                    };
+                    
+                    const createResult = await window.dataSdk.create(newProgress);
+                    if (!createResult.isOk) {
+                        feedback.innerHTML += '<div class="feedback incorrect">Failed to save progress. Please try again.</div>';
+                        return;
+                    }
+                }
+            } catch (error) {
+                feedback.innerHTML += '<div class="feedback incorrect">An error occurred while saving progress.</div>';
+                return;
+            }
+
+            // Change button to continue
+            submitBtn.textContent = 'Continue to Next Lesson';
+            submitBtn.className = 'btn btn-success';
+            submitBtn.disabled = false;
+            submitBtn.onclick = () => {
+                const currentIndex = lessons.findIndex(l => l.id === currentLesson.id);
+                if (currentIndex < lessons.length - 1) {
+                    loadLesson(lessons[currentIndex + 1]);
+                } else {
+                    // Show completion message
+                    document.getElementById('lessonContent').innerHTML = `
+                        <div class="lesson-header">
+                            <h2 class="lesson-title">🎉 Congratulations!</h2>
+                            <p class="lesson-description">You've completed all ${lessons.length} lessons!</p>
+                        </div>
+                        <div style="text-align: center; margin-top: 40px;">
+                            <p>You've mastered C++ programming from basics to advanced concepts!</p>
+                            <p>Keep practicing and applying what you've learned in real projects.</p>
+                            <button class="btn btn-primary" onclick="loadLesson(lessons[0])">Review from Beginning</button>
+                        </div>
+                    `;
+                }
+            };
+        }
+
+        function updateUI() {
+            const completedCount = userProgress.filter(p => p.completed).length;
+            const totalScore = userProgress.reduce((sum, p) => sum + (p.score || 0), 0);
+            const currentLevel = Math.floor(completedCount / 10) + 1;
+            const progressPercentage = (completedCount / lessons.length) * 100;
+
+            document.getElementById('currentLevel').textContent = currentLevel;
+            document.getElementById('completedLessons').textContent = completedCount;
+            document.getElementById('totalScore').textContent = totalScore;
+            document.getElementById('streakDays').textContent = Math.min(completedCount, 30); // Simplified streak calculation
+            document.getElementById('levelBadge').textContent = `Level ${currentLevel}`;
+            document.getElementById('overallProgress').style.width = `${progressPercentage}%`;
+        }
+
+        // Initialize when page loads
+        document.addEventListener('DOMContentLoaded', initApp);
+    </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'996b7ba1d608c795',t:'MTc2MTgzMzI4OC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
